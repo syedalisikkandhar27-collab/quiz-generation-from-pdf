@@ -1,0 +1,120 @@
+{% extends "base.html" %} 
+
+{% block title %}Create Quiz - EduQuiz Pro{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <i data-feather="upload" style="width: 48px; height: 48px; color: var(--bs-primary);"></i>
+                        <h2 class="mt-3">Create New Quiz</h2>
+                        <p class="text-muted">Upload a PDF to generate AI-powered quiz questions</p>
+                    </div>
+                    
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.title.label(class="form-label") }}
+                            {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else ""), placeholder="Enter a descriptive title for your quiz") }}
+                            {% if form.title.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.title.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Give your quiz a clear, descriptive title</small>
+                        </div>
+                        <div class="mb-3">
+    <label for="topic" class="form-label">Select Topic</label>
+    <input type="text" id="topic" name="topic" class="form-control" placeholder="e.g. Science, History, Math" required>
+    <small class="form-text text-muted">This helps users filter quizzes by subject or category.</small>
+</div>
+
+                        <div class="mb-4">
+                            {{ form.pdf_file.label(class="form-label") }}
+                            {{ form.pdf_file(class="form-control" + (" is-invalid" if form.pdf_file.errors else ""), id="pdf_file", accept=".pdf") }}
+                            {% if form.pdf_file.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.pdf_file.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Upload a PDF file (max 16MB). Questions will be generated from the content.</small>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i data-feather="info" class="me-2"></i>
+                            <strong>How it works:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Upload your PDF document</li>
+                                <li>AI analyzes the content and generates quiz questions</li>
+                                <li>Questions are cached for instant future access</li>
+                                <li>Take the quiz and get detailed explanations</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                        </div>
+                        <small class="text-muted text-center d-block mt-2">
+                            It may take a few seconds to process large PDFs.
+                        </small>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Tips Card -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5><i data-feather="help-circle" class="me-2"></i>Tips for Better Quizzes</h5>
+                    <ul class="mb-0">
+                        <li>Use PDFs with clear, well-structured text content</li>
+                        <li>Educational materials work best (textbooks, articles, notes)</li>
+                        <li>Avoid image-heavy PDFs as text extraction may be limited</li>
+                        <li>Longer documents typically generate more diverse questions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    feather.replace();
+    
+    // File upload preview
+    document.querySelector('#pdf_file').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const fileName = file.name;
+            const fileSize = (file.size / 1024 / 1024).toFixed(2);
+            
+            // Create or update file info display
+            let fileInfo = document.querySelector('#file-info');
+            if (!fileInfo) {
+                fileInfo = document.createElement('div');
+                fileInfo.id = 'file-info';
+                fileInfo.className = 'mt-2 p-2 rounded file-preview';
+                e.target.parentNode.appendChild(fileInfo);
+            }
+            
+            fileInfo.innerHTML = `
+                <small class="text-muted">
+                    <i data-feather="file" style="width: 16px; height: 16px;"></i>
+                    ${fileName} (${fileSize} MB)
+                </small>
+            `;
+            feather.replace();
+        }
+    });
+</script>
+{% endblock %}

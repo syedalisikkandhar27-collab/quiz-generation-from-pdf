@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Adaptive Quiz</title>
+</head>
+<body>
+  <h2>Adaptive Quiz</h2>
+
+  <p><strong>Difficulty:</strong> {{ question['difficulty'] | title }}</p>
+
+  <form method="POST" action="{{ url_for('adaptive_next') }}">
+    <p>{{ question['question'] }}</p>
+    {% for opt in question['options'] %}
+      <div><label><input type="radio" name="answer" value="{{ opt }}" required> {{ opt }}</label></div>
+    {% endfor %}
+    <input type="hidden" name="question_id" value="{{ question['id'] }}">
+    <button type="submit">Next</button>
+  </form>
+</body>
+</html>

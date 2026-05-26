@@ -1,0 +1,32 @@
+<!-- templates/home_admin.html -->
+{% extends "base.html" %}
+
+{% block title %}Admin Home - EduQuiz Pro{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow border-0 py-5 px-4">
+        <div class="card-body">
+          <i data-feather="shield" class="text-warning mb-4" style="width: 48px; height: 48px;"></i>
+          <h1 class="fw-bold mb-3">Welcome, Admin</h1>
+          <p class="lead mb-4">
+            You have full control over the platform. Go to the admin panel to manage quizzes, users, and content.
+          </p>
+          
+          <a href="{{ url_for('admin_panel') }}" class="btn btn-warning btn-lg">
+            <i data-feather="settings" class="me-2"></i>Go to Admin Panel
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  feather.replace();
+</script>
+{% endblock %}

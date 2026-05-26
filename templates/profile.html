@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Profile - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Avatar + Header -->
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-4 text-center">
+            <!-- 👤 Avatar (placeholder image) -->
+            <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=0D8ABC&color=fff&size=128" 
+                 class="rounded-circle mb-3" width="128" height="128" alt="Avatar">
+
+            <h2>{{ user.username }}</h2>
+            <p class="text-muted">
+  Joined: {{ user.joined | default('Unknown') | datetimeformat }}
+</p>
+
+
+            <!-- 🏅 Badge logic -->
+            {% if stats.total_attempts >= 20 %}
+                <span class="badge bg-warning text-dark">🏆 Quiz Master</span>
+            {% elif stats.total_attempts >= 10 %}
+                <span class="badge bg-info text-dark">🥈 Intermediate</span>
+            {% elif stats.total_attempts >= 1 %}
+                <span class="badge bg-secondary">🥉 Beginner</span>
+            {% else %}
+                <span class="badge bg-info text-white">🧭 Newbie</span>
+
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 📊 Stats Cards -->
+    <div class="row text-center mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h4>{{ stats.total_attempts }}</h4>
+                    <p>Quizzes Attempted</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h4>{{ "%.1f"|format(stats.avg_score) }}%</h4>
+                    <p>Average Score</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h4>{{ format_time(stats.total_time) }}</h4>
+                    <p>Total Time Spent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📝 Recent Attempts Table -->
+    {% if recent_attempts %}
+    <div class="row">
+        <div class="col-12">
+            <h4><i data-feather="clock" class="me-2"></i>Recent Quizzes</h4>
+            <div class="table-responsive">
+                <table class="table table-hover mt-3">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Quiz Title</th>
+                            <th>Score</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for attempt in recent_attempts %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ attempt.quiz_title }}</td>
+                            <td>
+                                {% if attempt.score is not none %}
+                                    <span class="badge bg-{{ 'success' if attempt.score >= 70 else 'warning' if attempt.score >= 50 else 'danger' }}">
+                                        {{ "%.1f"|format(attempt.score) }}%
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">In Progress</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ format_time(attempt.duration or 0) }}</td>
+                            <td>
+                                    {% if attempt.timestamp %}
+                                        {{ attempt.timestamp[:10] }}
+                                    {% elif attempt.started_at %}
+                                        {{ attempt.started_at[:10] }}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                    </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-5">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+            <i data-feather="arrow-left" class="me-1"></i>Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>feather.replace();</script>
+{% endblock %}

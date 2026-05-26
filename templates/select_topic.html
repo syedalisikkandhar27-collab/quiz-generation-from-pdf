@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Select Topic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h2>Select a Topic</h2>
+        <p class="text-muted">Choose a topic to explore related quizzes</p>
+    </div>
+    <form method="POST" class="text-center">
+        <div class="mb-3">
+            <select name="topic" class="form-select w-50 mx-auto" required>
+                <option value="">-- Choose a Topic --</option>
+                {% for topic in topics %}
+                    <option value="{{ topic }}">{{ topic }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Continue</button>
+    </form>
+</div>
+{% endblock %}

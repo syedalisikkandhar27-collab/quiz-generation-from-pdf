@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "question": "What is 2 + 2?",
+    "options": ["2", "3", "4", "5"],
+    "answer": "4",
+    "difficulty": "easy"
+  },
+  {
+    "id": 2,
+    "question": "What is 10 x 10?",
+    "options": ["10", "20", "100", "110"],
+    "answer": "100",
+    "difficulty": "medium"
+  },
+  {
+    "id": 3,
+    "question": "What is the derivative of x²?",
+    "options": ["2x", "x", "x²", "1"],
+    "answer": "2x",
+    "difficulty": "hard"
+  }
+]

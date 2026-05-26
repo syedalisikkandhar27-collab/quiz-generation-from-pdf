@@ -1,0 +1,544 @@
+{% extends "base.html" %}
+
+{% block title %}{{ quiz.title }} - EduQuiz Pro{% endblock %}
+
+
+{% block content %}
+<div class="container py-4">
+    <!-- Quiz Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="mb-1">{{ quiz.title }}</h2>
+                           
+
+                            <p class="text-muted mb-0">{{ questions|length }} questions</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="d-flex gap-2">
+  <div class="badge bg-primary fs-6" id="quiz-timer">00:00</div>
+  <div class="badge bg-danger fs-6" id="question-timer">30s</div>
+</div>
+
+                            <div class="text-muted mt-1">
+                                Question <span id="current-q">1</span> of {{ questions|length }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress mt-3">
+                        <div class="progress-bar" id="progress-bar" style="width: {{ ((current_question + 1) / questions|length * 100) if questions else 0 }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Form -->
+   {% if source == 'available' or source == 'dashboard' %}
+<a href="{{ url_for('quiz_page', quiz_id=quiz.quiz_id, source=request.args.get('source'), reset=1) }}"
+   class="btn btn-outline-danger mb-3">
+    <i data-feather="rotate-ccw" class="me-1"></i>Start Over
+</a>
+{% endif %}
+
+
+    <form id="quiz-form" method="POST" action="{{ url_for('submit_quiz', quiz_id=quiz.quiz_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <input type="hidden" name="duration" id="quiz-duration" value="0">
+
+        <!-- Questions -->
+        {% for question in questions %}
+        {% set q_index = loop.index0 %}
+        <div class="question-slide" id="question-{{ q_index }}" {% if q_index != current_question %}style="display: none;"{% endif %}>
+            <div class="card mb-4">
+                <div class="card-body">
+                   <h4 class="card-title mb-4 d-flex align-items-center justify-content-between">
+  <div>
+    <span class="badge bg-secondary me-2">{{ loop.index }}</span>
+    {{ question.question }}
+  </div>
+  <button type="button" class="btn btn-sm btn-outline-secondary speak-btn" 
+          data-question="{{ question.question | e }}" 
+          data-options='{{ question.options | tojson | safe }}'>
+    🔊
+  </button>
+</h4>
+
+
+
+                    <div class="row">
+                        {% for option_key, option_value in question.options.items() %}
+                        <div class="col-12 mb-3">
+                            <div class="form-check">
+                                {% set is_timed_out = timed_out and q_index in timed_out %}
+<input class="form-check-input" type="radio" 
+    name="question_{{ q_index }}" 
+    id="q{{ q_index }}_{{ option_key }}" 
+    value="{{ option_key }}"
+    {% if user_answers and q_index < user_answers|length and user_answers[q_index] == option_key %}checked{% endif %}
+    {% if is_timed_out %}disabled{% endif %}>
+
+                                <label class="form-check-label w-100" for="q{{ q_index }}_{{ option_key }}">
+                                    <div class="p-3 border rounded option-label">
+                                        <strong>{{ "ABCD"[loop.index0] }}.</strong> {{ option_value }}
+
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Navigation -->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <button type="button" id="prev-btn" class="btn btn-outline-secondary" disabled>
+                        <i data-feather="chevron-left" class="me-1"></i>Previous
+                    </button>
+
+                    <div class="d-flex gap-2">
+                       {% if session.get('user') %}
+    <button type="button" id="save-btn" class="btn btn-outline-warning">
+        <i data-feather="save" class="me-1"></i>Save Progress
+    </button>
+{% else %}
+    <button type="button" class="btn btn-outline-warning" disabled title="Login required to save progress">
+        <i data-feather="save" class="me-1"></i>Save Progress (Login Required)
+    </button>
+{% endif %}
+
+                        <button type="button" id="bookmark-btn" class="btn btn-outline-info">
+                            <i data-feather="bookmark" class="me-1"></i>Bookmark
+                        </button>
+                    </div>
+
+                    <div>
+                        <button type="button" id="next-btn" class="btn btn-primary">
+                            Next<i data-feather="chevron-right" class="ms-1"></i>
+                        </button>
+                        <button type="button" id="submit-btn" class="btn btn-success" style="display: none;">
+                            <i data-feather="check" class="me-1"></i>Submit Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Question Navigator -->
+    <div class="card mt-4">
+        <div class="card-body">
+            <h6><i data-feather="grid" class="me-2"></i>Question Navigator</h6>
+            <div class="d-flex flex-wrap gap-2 mt-3" id="question-nav">
+                {% for question in questions %}
+                <button type="button" class="btn btn-outline-secondary btn-sm question-nav-btn" 
+                        data-question="{{ loop.index0 }}" 
+                        id="nav-btn-{{ loop.index0 }}">
+                    {{ loop.index }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="submitModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Submit Quiz?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+           <div class="modal-body">
+    <p>Are you sure you want to submit your quiz? You won't be able to change your answers after submission.</p>
+    <div id="submit-warning" style="display: none;"></div> <!-- ✅ properly closed -->
+</div>
+
+
+           
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" id="confirm-submit">Submit Quiz</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// ✅ GLOBAL VARIABLES (defined outside any block)
+let current = {{ current_question }};
+const bookmarks = new Set({{ bookmarks | tojson | safe }});
+const total = {{ questions|length }};
+const timedOutQuestions = new Set({{ timed_out | tojson | safe }});
+
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  
+  const slides = document.querySelectorAll('.question-slide');
+  const nextBtn = document.getElementById('next-btn');
+  const prevBtn = document.getElementById('prev-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const currentQ = document.getElementById('current-q');
+  const bookmarkBtn = document.getElementById('bookmark-btn');
+  const navButtons = document.querySelectorAll('.question-nav-btn');
+
+  function showQuestion(index) {
+    slides.forEach((slide, i) => {
+      slide.style.display = i === index ? 'block' : 'none';
+    });
+
+    currentQ.textContent = index + 1;
+    prevBtn.disabled = index === 0;
+    nextBtn.style.display = index === total - 1 ? 'none' : 'inline-block';
+    submitBtn.style.display = index === total - 1 ? 'inline-block' : 'none';
+
+    navButtons.forEach((btn, i) => {
+  btn.classList.toggle('btn-primary', i === index);
+  btn.classList.toggle('btn-outline-secondary', i !== index);
+  
+  // ✅ Show ⭐ if bookmarked
+  if (bookmarks.has(i)) {
+    btn.innerHTML = `⭐ ${i + 1}`;
+  } else {
+    btn.innerHTML = `${i + 1}`;
+  }
+ 
+});
+
+
+    document.getElementById('progress-bar').style.width = ((index + 1) / total * 100) + '%';
+
+    if (bookmarks.has(index)) {
+      bookmarkBtn.classList.remove('btn-outline-info');
+      bookmarkBtn.classList.add('btn-info');
+    } else {
+      bookmarkBtn.classList.add('btn-outline-info');
+      bookmarkBtn.classList.remove('btn-info');
+    }
+     stopQuestionTimer();
+startQuestionTimer();
+// 🔒 Disable options if this question was timed out
+if (timedOutQuestions.has(index)) {
+  const questionSlide = slides[index];
+  questionSlide.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.disabled = true;
+  });
+}
+  }
+
+  bookmarkBtn?.addEventListener('click', () => {
+    if (bookmarks.has(current)) {
+      bookmarks.delete(current);
+      bookmarkBtn.classList.add('btn-outline-info');
+      bookmarkBtn.classList.remove('btn-info');
+      navButtons[current].innerHTML = current + 1;
+    } else {
+      bookmarks.add(current);
+      bookmarkBtn.classList.remove('btn-outline-info');
+      bookmarkBtn.classList.add('btn-info');
+      navButtons[current].innerHTML = `⭐ ${current + 1}`;
+    }
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (current < total - 1) {
+      current++;
+      showQuestion(current);
+    }
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    if (current > 0) {
+      current--;
+      showQuestion(current);
+    }
+  });
+
+  navButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      current = parseInt(btn.dataset.question);
+      showQuestion(current);
+    });
+  });
+
+  document.getElementById('submit-btn')?.addEventListener('click', () => {
+    let unanswered = 0;
+
+slides.forEach((slide, index) => {
+  const selected = slide.querySelector('input[type="radio"]:checked');
+  const isTimedOut = timedOutQuestions.has(index);
+
+  if (!selected && !isTimedOut) {
+    unanswered++;
+  }
+});
+
+
+    const warningBox = document.getElementById('submit-warning');
+    if (unanswered > 0 || bookmarks.size > 0) {
+      warningBox.innerHTML = `
+        <div class="alert alert-warning">
+          <i data-feather="alert-triangle" class="me-2"></i>
+          You have ${unanswered} unanswered ${unanswered === 1 ? 'question' : 'questions'} and ${bookmarks.size} bookmarked ${bookmarks.size === 1 ? 'question' : 'questions'}.
+        </div>
+      `;
+      warningBox.style.display = 'block';
+      feather.replace();
+    } else {
+      warningBox.style.display = 'none';
+    }
+
+    new bootstrap.Modal(document.getElementById('submitModal')).show();
+  });
+
+  document.getElementById('confirm-submit')?.addEventListener('click', () => {
+    document.getElementById('quiz-form').submit();
+  });
+  // ---------------- TIMER CODE BEGIN ----------------
+let questionTimeLeft = 30;
+let questionTimer;
+
+function startQuestionTimer() {
+  questionTimeLeft = 40;
+  updateQuestionTimer();
+  questionTimer = setInterval(() => {
+    questionTimeLeft--;
+    updateQuestionTimer();
+
+    if (questionTimeLeft <= 0) {
+      clearInterval(questionTimer);
+      handleTimeUp();
+    }
+  }, 1000);
+}
+
+function stopQuestionTimer() {
+  clearInterval(questionTimer);
+}
+
+function updateQuestionTimer() {
+  const qt = document.getElementById("question-timer");
+  if (qt) qt.textContent = `${questionTimeLeft}s`;
+}
+
+function handleTimeUp() {
+  const questionSlide = slides[current];
+
+  // ❌ Uncheck any selected option
+  const selected = questionSlide.querySelector('input[type="radio"]:checked');
+  if (selected) {
+    selected.checked = false;
+  }
+
+  // ✅ Always inject "Times Up" as the user's answer
+  const hiddenInput = document.createElement('input');
+  hiddenInput.type = 'hidden';
+  hiddenInput.name = `question_${current}`;
+  hiddenInput.value = 'Times Up';
+  questionSlide.appendChild(hiddenInput);
+   
+  // 🔒 Disable all options
+  questionSlide.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.disabled = true;
+  });
+  timedOutQuestions.add(current);  // ✅ record the index
+
+  // ⏭ Move to next question or submit
+  if (current < total - 1) {
+    current++;
+    showQuestion(current);
+  } else {
+    document.getElementById('submit-btn')?.click();
+  }
+}
+
+// ---------------- TIMER CODE END ----------------
+
+
+  showQuestion(current);
+  feather.replace();
+});
+</script>
+
+
+<script>
+  let secondsElapsed = 0;
+  const durationField = document.getElementById('quiz-duration');
+ const timerDisplay = document.getElementById('quiz-timer');
+
+
+  setInterval(() => {
+    secondsElapsed++;
+    durationField.value = secondsElapsed;
+
+    const minutes = Math.floor(secondsElapsed / 60);
+    const seconds = secondsElapsed % 60;
+    timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }, 1000);
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('save-btn')?.addEventListener('click', () => {
+      const answers = [];
+      const slides = document.querySelectorAll('.question-slide');
+
+      slides.forEach((slide) => {
+        const selected = slide.querySelector('input[type="radio"]:checked');
+        answers.push(selected ? selected.value : null);
+      });
+fetch(`/quiz/{{ quiz.quiz_id }}/save_progress`, {
+
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  credentials: 'include',  // ✅ This is the line you must add!
+  body: JSON.stringify({
+    current_question: current,
+    answers: answers,
+     timed_out: Array.from(timedOutQuestions), // ✅ ADD THIS
+    bookmarks: Array.from(bookmarks)
+  })
+})
+
+      .then(response => {
+  if (response.status === 401) {
+Swal.fire({
+  icon: 'warning',
+  title: 'Login Required',
+  text: '⚠️ You must be logged in to save your progress.'
+});
+    return;
+  }
+  return response.json();
+})
+
+      .then(data => {
+        Swal.fire({
+  toast: true,
+  position: 'top-end',
+  icon: 'success',
+  title: data.message || 'Progress saved!',
+  showConfirmButton: false,
+  timer: 2000
+});
+
+      })
+      .catch(error => {
+        Swal.fire({
+  toast: true,
+  position: 'top-end',
+  icon: 'error',
+  title: 'Failed to save progress.',
+  showConfirmButton: false,
+  timer: 2000
+});
+
+      });
+    });
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('save-btn')?.addEventListener('click', () => {
+      ...
+    });
+  });
+</script>
+
+<!-- ✅ Keyboard Shortcuts -->
+<script>
+document.addEventListener("keydown", (event) => {
+  const key = event.key.toLowerCase();
+
+  // ✅ A-D → select options
+  if (["a", "b", "c", "d"].includes(key)) {
+    const optionIndex = key.charCodeAt(0) - 97; // a=0, b=1, c=2, d=3
+    const currentSlide = document.querySelector(`#question-${current}`);
+    const options = currentSlide?.querySelectorAll('input[type="radio"]');
+    if (options && options[optionIndex]) {
+      options[optionIndex].checked = true;
+      options[optionIndex].dispatchEvent(new Event("change")); // simulate click
+    }
+  }
+
+  // ✅ N → Next Question
+  if (key === "n") {
+    document.getElementById("next-btn")?.click();
+  }
+
+  // ✅ P → Previous Question
+  if (key === "p") {
+    document.getElementById("prev-btn")?.click();
+  }
+
+  // ✅ Enter → Submit Quiz (only if on last question)
+  if (key === "enter") {
+    if (current === total - 1) {
+      document.getElementById("submit-btn")?.click();
+    }
+  }
+  // ✅ S → Speak current question
+if (key === "s") {
+  const btn = document.querySelector(`#question-${current} .speak-btn`);
+  btn?.click();
+}
+});
+</script>
+<script>
+document.querySelectorAll(".speak-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    // If speech is already playing, stop it
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      return; // 🔒 Exit so it doesn’t restart
+    }
+
+    // Otherwise, start speaking
+    const question = btn.dataset.question;
+    let options = [];
+    try {
+      options = JSON.parse(btn.dataset.options);
+    } catch (e) {
+      console.error("Error parsing options", e);
+    }
+
+    let text = "Question: " + question + ". ";
+
+    if (Array.isArray(options)) {
+      options.forEach((opt, i) => {
+        const letter = String.fromCharCode(65 + i); // A, B, C, D
+        text += `Option ${letter}: ${opt}. `;
+      });
+    } else if (typeof options === "object") {
+      Object.entries(options).forEach(([key, value]) => {
+        text += `Option ${key}: ${value}. `;
+      });
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1;
+    utterance.pitch = 1;
+
+    window.speechSynthesis.speak(utterance);
+  });
+});
+</script>
+
+
+
+{% endblock %}
+

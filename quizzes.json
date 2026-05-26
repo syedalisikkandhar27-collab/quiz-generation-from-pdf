@@ -1,0 +1,22 @@
+[
+  {
+    "quiz_id": 3,
+    "title": "html",
+    "topic": "HTML",
+    "pdf_hash": "572098c17e6e963bcc6c64234f981a78c0d792d5539f1f81ab5711cf1504f0e3",
+    "created_at": "2025-08-17T06:17:41.259026",
+    "uploader": "Syedali Fathima",
+    "pdf_filename": "HTMLques.pdf",
+    "is_published": true
+  },
+  {
+    "quiz_id": 5,
+    "title": "datastructuress",
+    "topic": "DS",
+    "pdf_hash": "e0df99c79b8484ea8e0df766aee1cc3d3a32002200af0cb55dc4cdafccbd698f",
+    "created_at": "2025-10-16T12:23:04.341375",
+    "uploader": "admin",
+    "pdf_filename": "data_structurenew.pdf",
+    "is_published": true
+  }
+]

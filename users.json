@@ -1,0 +1,34 @@
+[
+  {
+    "username": "admin",
+    "email": "admin123@eduquiz.com",
+    "password": "scrypt:32768:8:1$HEIaKqysAImsCMPs$0339544c4860da043853cacab77c92dddcee83be7a34c007f00149dba024300643272988c10776e66a0a670075ba8ffe97bf9c276a8d1cf90572828d6cd01a76",
+    "is_admin": true,
+    "created_at": "2025-08-17T11:24:07.450371",
+    "id": "1db480c6-8d6b-4086-9579-76df26121f14"
+  },
+  {
+    "username": "Syedali",
+    "email": "syedalisikkandhar27@gmail.com",
+    "password": "scrypt:32768:8:1$N9YX6Df4fgWNTIN9$3cbda4815a6f6f94c409c034d0dcd58464dd1b9824e9804cb798c07db21de89a5507475f7c9b52ff2e915638daf56517cc780ade2c0f881664100a60f67f7a01",
+    "is_admin": false,
+    "created_at": "2025-10-16T18:44:21.600073",
+    "id": "51154ffe-83d8-432a-8d80-4b3e53090f5d"
+  },
+  {
+    "username": "ANISHA",
+    "email": "anisha12@gmail.com",
+    "password": "scrypt:32768:8:1$mbZYe2NMyMvcpaYq$5804889b6f8a4b16f70ab3212af2930d65096dffe82c952d3a6d47c39c5417e5033a041f368286558bbb10069efc326d83dcae48ae2930e06e7b2a35b43a1067",
+    "is_admin": false,
+    "created_at": "2025-10-16T18:53:31.031215",
+    "id": "1786233e-e1c0-4bb3-83fa-41e3ac3b2a8e"
+  },
+  {
+    "username": "yasmin",
+    "email": "yasmin2004@gmail.com",
+    "password": "scrypt:32768:8:1$9A4ymCg2zNhRGyQm$55f84044940975c95e89b32ed19cb00d0d38a2bec2b30beb4a78ab62cbc1939f071a4e3a267167eaf0e904aaf6776d15e4dbe8099e11605ab5cd6c837db159cb",
+    "is_admin": false,
+    "created_at": "2025-10-16T20:58:09.695910",
+    "id": "61ac484a-55c4-489c-96d1-c7ed95c97053"
+  }
+]

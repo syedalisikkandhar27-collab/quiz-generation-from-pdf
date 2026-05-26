@@ -1,0 +1,135 @@
+[
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "Hyper Text Markup Language",
+      "Hyperlinks and Text Markup Language",
+      "Hypermedia and Text Markup Language",
+      "Hypermedia and Typography Markup Language"
+    ],
+    "answer": "A",
+    "explanation": "HTML stands for Hypertext Markup Language. It is a markup language that uses tags to structure and define content on a webpage. The 'hypertext' in HTML refers to the ability to create hyperlinks that allow users to navigate between different web pages by clicking on links.",
+    "quiz_id": 3
+  },
+  {
+    "question": "Which tag is used to create an unordered list in HTML?",
+    "options": [
+      "<list>",
+      "<ulist>",
+      "<unorderedlist>",
+      "<ul>"
+    ],
+    "answer": "D",
+    "explanation": "The correct tag to create an unordered list in HTML is <ul>. An unordered list is a list of items where the order of the items is not important, and each item is typically marked with a bullet point. The <ul> tag is used to define the list, and each item in the list is enclosed within <li> (list item) tags.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What is the purpose of the <head> section in an HTML document?",
+    "options": [
+      "To define the visible content of the webpage",
+      "To provide metadata about the webpage",
+      "To style the appearance of the webpage",
+      "To add interactive functionality to the webpage"
+    ],
+    "answer": "B",
+    "explanation": "The <head> section of an HTML document contains metadata about the webpage. Metadata includes information such as the title of the webpage, character encoding, stylesheets, and scripts. This information is crucial for the proper functioning and rendering of the webpage, but it is not directly visible to users when they visit the site.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What is the correct tag for embedding an image into an HTML document?",
+    "options": [
+      "<image>",
+      "<img>",
+      "<picture>",
+      "<img src>"
+    ],
+    "answer": "B",
+    "explanation": "The correct tag to embed an image in HTML is <img>. This tag is known as an 'empty' or 'void' element because it does not have a closing tag. To specify the source of the image, the 'src' attribute is used, providing the URL or file path to the image file. Additionally, the 'alt' attribute should be included to provide alternative text that describes the image for accessibility and SEO purposes.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What is the role of HTML in web development?",
+    "options": [
+      "To style and design the appearance of web pages",
+      "To add interactive functionality to web pages",
+      "To define the structure and content of web pages",
+      "To manage user interactions and data on web pages"
+    ],
+    "answer": "C",
+    "explanation": "HTML plays a crucial role in web development by providing the foundational structure and content of web pages. It defines the layout and organization of the webpage using tags and elements. While HTML sets the framework, it works in conjunction with CSS (Cascading Style Sheets) and JavaScript to create visually appealing, interactive, and dynamic websites. HTML is often the first step in web development as it forms the basis upon which other technologies are built.",
+    "quiz_id": 3
+  },
+  {
+    "question": "Which of the following is a linear data structure?",
+    "options": [
+      "Tree",
+      "Graph",
+      "Array",
+      "Hash Table"
+    ],
+    "answer": "C",
+    "explanation": "Linear data structures store elements in a sequential manner, allowing efficient traversal and manipulation. Arrays are a classic example of a linear data structure because they store elements in contiguous memory locations and allow direct access through indexing. Trees and graphs are non-linear structures, and hash tables, while efficient for lookups, do not inherently store data sequentially.",
+    "quiz_id": 5
+  },
+  {
+    "question": "Which data structure operates on the Last In, First Out (LIFO) principle?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Linked List",
+      "Binary Search Tree"
+    ],
+    "answer": "B",
+    "explanation": "Stacks operate on the Last In, First Out (LIFO) principle, meaning the last element added to the stack is the first one to be removed. This makes stacks ideal for managing function calls and undo operations. Queues, on the other hand, operate on the First In, First Out (FIFO) principle, while linked lists and binary search trees do not follow either principle.",
+    "quiz_id": 5
+  },
+  {
+    "question": "Which data structure is best suited for representing hierarchical relationships?",
+    "options": [
+      "Array",
+      "Graph",
+      "Tree",
+      "Queue"
+    ],
+    "answer": "C",
+    "explanation": "Trees, particularly binary search trees, are designed to represent hierarchical relationships efficiently. They organize data in a way that allows for quick searching and sorting. Arrays store data sequentially, graphs represent relationships between entities, and queues manage data in a FIFO manner, none of which are specifically designed for hierarchical relationships.",
+    "quiz_id": 5
+  },
+  {
+    "question": "Which data structure is commonly used for implementing priority queues?",
+    "options": [
+      "Hash Table",
+      "Heap",
+      "Linked List",
+      "Stack"
+    ],
+    "answer": "B",
+    "explanation": "Heaps are widely used for implementing priority queues because they allow efficient extraction of the smallest or largest element. A heap is a specialized tree-based structure that satisfies the heap property. Hash tables are used for quick lookups, linked lists for dynamic memory allocation, and stacks for LIFO operations, none of which are ideal for priority queues.",
+    "quiz_id": 5
+  },
+  {
+    "question": "Which traversal method is typically used for navigating a graph level by level?",
+    "options": [
+      "Depth-First Search (DFS)",
+      "Breadth-First Search (BFS)",
+      "Binary Search",
+      "Linear Search"
+    ],
+    "answer": "B",
+    "explanation": "Breadth-First Search (BFS) is a traversal method that explores all the neighbor nodes at the present depth before moving on to nodes at the next depth level. This makes it ideal for navigating graphs level by level. Depth-First Search (DFS) explores as far as possible along each branch before backtracking, while binary search and linear search are algorithms for finding elements in sorted and unsorted lists, respectively.",
+    "quiz_id": 5
+  },
+  {
+    "id": "6d0a33ba-1c8a-46e4-9266-e7dc17a8cf23",
+    "quiz_id": 5,
+    "question": "Which data structure uses LIFO (Last In First Out) order?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Array",
+      "Linked List"
+    ],
+    "answer": "B",
+    "explanation": "The correct answer is **B. Stack** because it inherently operates on the LIFO (Last In First Out) principle. In a stack, elements are added (pushed) and removed (popped) from the same end, known as the \"top.\" This means the last element added to the stack is the first one to be removed, aligning perfectly with the LIFO order. Other data structures like queues (FIFO), arrays, and linked lists do not enforce this specific order by default."
+  }
+]

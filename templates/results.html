@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Results - EduQuiz Pro{% endblock %}
+
+{% block content %}
+{% set correct_count = results | selectattr('is_correct', 'equalto', true) | list | length %}
+{% set incorrect_count = results | selectattr('is_correct', 'equalto', false) | list | length %}
+{% set timeout_count = results | selectattr('user_answer', 'equalto', 'Times Up') | list | length %}
+{% set total_questions = results | length %}
+
+{# Verify counts match #}
+{% if (correct_count + incorrect_count + timeout_count) != total_questions %}
+    {# If mismatch, adjust incorrect count to compensate #}
+    {% set incorrect_count = total_questions - correct_count - timeout_count %}
+{% endif %}
+
+{% set calculated_score = (correct_count / total_questions * 100) if total_questions > 0 else 0 %}
+
+<div class="container py-4">
+
+    <!-- Results Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="display-4 mb-3">
+                        {% if calculated_score >= 90 %}
+                            <i data-feather="award" class="text-warning"></i>
+                        {% elif calculated_score >= 70 %}
+                            <i data-feather="thumbs-up" class="text-success"></i>
+                        {% elif calculated_score >= 50 %}
+                            <i data-feather="meh" class="text-warning"></i>
+                        {% else %}
+                            <i data-feather="thumbs-down" class="text-danger"></i>
+                        {% endif %}
+                    </h1>
+                    <h2>{{ quiz.title }}</h2>
+                    <h3 class="text-{{ 'success' if calculated_score >= 70 else 'warning' if calculated_score >= 50 else 'danger' }}">
+                        {{ "%.1f"|format(calculated_score) }}% ({{ correct_count }} correct, {{ incorrect_count }} incorrect, {{ timeout_count }} times up)
+                    </h3>
+                    <p class="text-muted">{{ correct_count }} out of {{ total_questions }} correct</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+   <div class="row mt-4">
+    <div class="col-md-3 text-center">
+        <h5>{{ correct_count }}</h5>
+        <small class="text-success fw-semibold">Correct</small>
+    </div>
+    <div class="col-md-3 text-center">
+        <h5>{{ incorrect_count }}</h5>
+        <small class="text-danger fw-semibold">Incorrect</small>
+    </div>
+    <div class="col-md-3 text-center">
+        <h5>{{ timeout_count }}</h5>
+        <small class="text-warning fw-semibold">Timed Out</small>
+    </div>
+    <div class="col-md-3 text-center">
+        <h5>{{ total_questions }}</h5>
+        <small class="text-primary fw-semibold">Total</small>
+    </div>
+</div>
+
+    <!-- Buttons -->
+    <div class="row mb-4 mt-4 text-center">
+        <div class="col">
+            <div class="btn-group">
+                <a href="{{ url_for('quiz_page', quiz_id=quiz.quiz_id , source='available') }}" class="btn btn-primary">
+                    <i data-feather="refresh-cw" class="me-1"></i>Retake Quiz
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                    <i data-feather="home" class="me-1"></i>Dashboard
+                </a>
+                <a href="{{ url_for('quiz_history') }}" class="btn btn-outline-info">
+                    <i data-feather="clock" class="me-1"></i>View History
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="row mb-3">
+        <div class="col-12 text-muted small">
+            <strong>Legend:</strong>
+            <span class="badge bg-success bg-opacity-25 text-success border border-success">Correct Answer</span>
+            <span class="badge bg-danger bg-opacity-25 text-danger border border-danger"> Wrong Answer</span>
+            <span class="badge bg-warning bg-opacity-25 text-warning border border-warning">Timed Out</span>
+        </div>
+    </div>
+
+    <!-- Detailed Review -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4"><i data-feather="list" class="me-2"></i>Detailed Review</h3>
+        </div>
+
+        {% for result in results %}
+        <div class="col-12 mb-4">
+           {% set status_color = 'success' if result.is_correct else 'warning' if result.user_answer and result.user_answer.lower() == 'times up' else 'danger' %}
+
+<div class="card border-start border-4 border-{{ status_color }}">
+    <div class="card-header bg-opacity-10 bg-{{ status_color }}">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <span class="badge bg-secondary me-2">{{ loop.index }}</span>
+                            {% if result.user_answer and result.user_answer.lower() == 'times up' %}
+                                <i data-feather="clock" class="text-warning me-1"></i><span class="text-warning fw-semibold">Time's Up</span>
+                            {% elif result.is_correct %}
+                                <i data-feather="check-circle" class="text-success me-1"></i>Correct
+                            {% else %}
+                                <i data-feather="x-circle" class="text-danger me-1"></i>Incorrect
+                            {% endif %}
+                        </h6>
+                        <button class="btn btn-sm btn-outline-secondary" type="button" 
+                                data-bs-toggle="collapse" 
+                                data-bs-target="#explanation-{{ loop.index0 }}" 
+                                aria-expanded="false" 
+                                aria-controls="explanation-{{ loop.index0 }}">
+                            <i data-feather="help-circle" class="me-1"></i>Explanation
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <h6 class="card-title">{{ result.question.question }}</h6>
+<div class="row mt-3">
+    {% set option_letters = ['A', 'B', 'C', 'D'] %}
+    {% for index in range(result.question.options|length) %}
+        {% set option_letter = option_letters[index] %}
+        {% set option_text = result.question.options[index] %}
+        <div class="col-12 mb-2">
+            <div class="p-2 rounded border
+                {% if option_letter == result.question.answer %}
+                    bg-success bg-opacity-25 border-success
+                {% elif option_letter == result.user_answer and not result.is_correct %}
+                    bg-danger bg-opacity-25 border-danger
+                {% else %}
+                    border-secondary
+                {% endif %}">
+                <strong>{{ option_letter }}.</strong> {{ option_text }}
+                
+                {% if option_letter == result.question.answer %}
+                    <i data-feather="check" class="text-success ms-2"></i>
+                    <span class="text-success fw-semibold ms-1">
+                        {% if option_letter == result.user_answer %}
+                            (Your Correct Answer)
+                        {% else %}
+                            (Correct Answer)
+                        {% endif %}
+                    </span>
+                {% elif option_letter == result.user_answer and not result.is_correct %}
+                    <i data-feather="x" class="text-danger ms-2"></i>
+                    <span class="text-danger fw-semibold ms-1">(Your Answer)</span>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+
+                    <!-- User Answer -->
+                    <div class="mt-3">
+                        <small class="text-muted"><strong>Your Answer:</strong>
+                            {% if result.user_answer and result.user_answer.lower() == 'times up' %}
+                                <span class="text-warning fw-semibold">Time's Up</span>
+                            {% elif result.user_answer %}
+{% set option_labels = ['A', 'B', 'C', 'D', 'E'] %}
+{% set user_index = option_labels.index(result.user_answer) if result.user_answer in option_labels else None %}
+<strong>{{ result.user_answer }}.</strong>
+{% if user_index is not none %}
+    {{ result.question.options[user_index] }}
+{% else %}
+    <em class="text-muted">Invalid option</em>
+{% endif %}
+
+                            {% else %}
+                                <em class="text-muted">Not Answered</em>
+                            {% endif %}
+                        </small>
+                    </div>
+
+                    <!-- Explanation -->
+                    <div class="collapse mt-3" id="explanation-{{ loop.index0 }}">
+                        <div class="card card-body bg-body-secondary rounded-3 border-start border-3 border-primary">
+                            <h6><i data-feather="message-circle" class="me-2"></i>AI Explanation</h6>
+                            <p class="mb-0">{{ result.ai_explanation }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    
+
+
+    <!-- Performance Summary -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5><i data-feather="bar-chart-2" class="me-2"></i>Performance Analysis</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h6>Grade</h6>
+                            {% if calculated_score >= 90 %}
+                                <span class="badge bg-success fs-6">A (Excellent)</span>
+                            {% elif calculated_score >= 80 %}
+                                <span class="badge bg-info fs-6">B (Good)</span>
+                            {% elif calculated_score >= 70 %}
+                                <span class="badge bg-warning fs-6">C (Average)</span>
+                            {% elif calculated_score >= 60 %}
+                                <span class="badge bg-warning fs-6">D (Below Average)</span>
+                            {% else %}
+                                <span class="badge bg-danger fs-6">F (Needs Improvement)</span>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Recommendation</h6>
+                            {% if calculated_score >= 80 %}
+                                <p class="text-success mb-0">Great job! You have a solid understanding of the material.</p>
+                            {% elif calculated_score >= 60 %}
+                                <p class="text-warning mb-0">Good effort! Review the explanations for incorrect answers.</p>
+                            {% else %}
+                                <p class="text-danger mb-0">Consider reviewing the material again and retaking the quiz.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+<!-- Toast notification (PDF downloaded) -->
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('download_result_pdf', quiz_id=quiz.quiz_id) }}"
+           class="btn btn-success"
+           onclick="showToast()">
+           <i data-feather="download" class="me-1"></i>Download PDF
+        </a>
+    </div>
+</div>
+
+
+
+{% endblock %}
+
+{% block scripts %}
+
+
+
+<script>
+  function showToast() {
+    setTimeout(() => {
+      const toastEl = document.getElementById('pdfToast');
+      if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+      }
+    }, 500); // small delay to allow download to start
+  }
+</script>
+
+{% endblock %}
+
+
+

@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - EduQuiz Pro{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1><i data-feather="settings" class="me-2"></i>Admin Panel</h1>
+            <p class="text-muted">Manage users, quizzes, and monitor platform activity.</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-1">{{ stats.total_users }}</h3>
+                            <p class="mb-0">Total Users</p>
+                        </div>
+                        <i data-feather="users" style="width: 40px; height: 40px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-1">{{ stats.total_quizzes }}</h3>
+                            <p class="mb-0">Total Quizzes</p>
+                        </div>
+                        <i data-feather="book" style="width: 40px; height: 40px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-1">{{ stats.total_attempts }}</h3>
+                            <p class="mb-0">Quiz Attempts</p>
+                        </div>
+                        <i data-feather="activity" style="width: 40px; height: 40px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-1">{{ "%.1f"|format(stats.avg_score) }}%</h3>
+                            <p class="mb-0">Average Score</p>
+                        </div>
+                        <i data-feather="trending-up" style="width: 40px; height: 40px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Links -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5><i data-feather="tool" class="me-2"></i>Management Tools</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-3">
+                            <a href="{{ url_for('admin_users') }}" class="btn btn-outline-primary w-100">
+                                <i data-feather="users" class="me-2"></i>Manage Users
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{{ url_for('upload_pdf') }}" class="btn btn-outline-success w-100">
+                                <i data-feather="upload" class="me-2"></i>Create Quiz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <!-- Recent Users -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6><i data-feather="user-plus" class="me-2"></i>Recent Users</h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_users %}
+                    {% for user in recent_users %}
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <div class="fw-medium">{{ user.username }}</div>
+                            <small class="text-muted">{{ user.email }}</small>
+                        </div>
+                        <div>
+                            {% if user.is_admin %}
+                                <span class="badge bg-warning">Admin</span>
+                            {% else %}
+                                <span class="badge bg-secondary">User</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if not loop.last %}<hr class="my-2">{% endif %}
+                    {% endfor %}
+                    {% else %}
+                    <p class="text-muted text-center">No recent users</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Quizzes -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6><i data-feather="book-open" class="me-2"></i>Recent Quizzes</h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_quizzes %}
+                    {% for quiz in recent_quizzes %}
+                    <div class="mb-2">
+                        <div class="fw-medium">{{ quiz.title[:30] }}{% if quiz.title|length > 30 %}...{% endif %}</div>
+                        <small class="text-muted">{{ quiz.created_at.strftime('%m/%d/%Y') }}</small>
+                    </div>
+                    {% if not loop.last %}<hr class="my-2">{% endif %}
+                    {% endfor %}
+                    {% else %}
+                    <p class="text-muted text-center">No recent quizzes</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Quiz Attempts -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6><i data-feather="activity" class="me-2"></i>Recent Activity</h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_attempts %}
+                    {% for attempt in recent_attempts %}
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <div class="fw-medium">{{ attempt.user.username }}</div>
+                            <small class="text-muted">{{ attempt.quiz.title[:20] }}{% if attempt.quiz.title|length > 20 %}...{% endif %}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-{{ 'success' if attempt.score >= 70 else 'warning' if attempt.score >= 50 else 'danger' }}">
+                                {{ "%.0f"|format(attempt.score) }}%
+                            </span>
+                        </div>
+                    </div>
+                    {% if not loop.last %}<hr class="my-2">{% endif %}
+                    {% endfor %}
+                    {% else %}
+                    <p class="text-muted text-center">No recent activity</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Tables -->
+    <div class="row mt-4">
+        <!-- All Users Table -->
+        <div class="col-12 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6><i data-feather="users" class="me-2"></i>All Users</h6>
+                        <a href="{{ url_for('admin_users') }}" class="btn btn-sm btn-outline-primary">
+                            <i data-feather="eye" class="me-1"></i>Manage
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                    <th>Quiz Attempts</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                <tr>
+                                    <td>{{ user.username }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        {% if user.is_admin %}
+                                            <span class="badge bg-warning">Admin</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">User</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ user.created_at.strftime('%m/%d/%Y') }}</td>
+                                    <td>{{ user.quiz_attempts }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    feather.replace();
+</script>
+{% endblock %}
+

@@ -1,0 +1,1214 @@
+[
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 25
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 25
+  },
+  {
+    "question": "What is a key feature of Python that contributes to its flexibility and ease of use?",
+    "options": [
+      "A. Its dynamic type system",
+      "B. The use of semicolons to end statements",
+      "C. Mandatory use of brackets for code blocks",
+      "D. Strong dependency on external libraries"
+    ],
+    "answer": "A",
+    "explanation": "Python has a dynamic type system, which means that variables can change their type during execution. This feature makes Python flexible and easy to use, as it eliminates the need for explicit type declarations. It also allows for more concise code and facilitates dynamic programming, making Python a powerful tool for rapid prototyping and handling complex data structures.",
+    "quiz_id": 25
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 25
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 25
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 29
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 29
+  },
+  {
+    "options": [
+      "A. Its dynamic type system",
+      "B. The use of semicolons to end statements",
+      "C. Mandatory use of brackets for code blocks",
+      "D. Strong dependency on external libraries"
+    ],
+    "answer": "A",
+    "explanation": "Python has a dynamic type system, which means that variables can change their type during execution. This feature makes Python flexible and easy to use, as it eliminates the need for explicit type declarations. It also allows for more concise code and facilitates dynamic programming, making Python a powerful tool for rapid prototyping and handling complex data structures.",
+    "quiz_id": 29,
+    "question": "What is a key feature of Python that contributes to its flexibility and ease of use?"
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 29
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 29
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 30
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 30
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 30
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 30
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 31
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 31
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 31
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 31
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 32
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 32
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 32
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 32
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 33
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 33
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 33
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 33
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 34
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 34
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 34
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 34
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 35
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 35
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 35
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 35
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 36
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 36
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 36
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 36
+  },
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "Hyper Text Markup Language",
+      "High Tech Markup Language",
+      "Hyperlink Text Markup Language",
+      "Hyper Text Media Language"
+    ],
+    "answer": "A",
+    "explanation": "HTML stands for Hyper Text Markup Language. It is a markup language that uses tags to define the structure and content of a webpage. The 'Hyper Text' part refers to the ability to create hyperlinks, which are foundational to the web.",
+    "quiz_id": 37
+  },
+  {
+    "question": "What are the two main sections of an HTML document?",
+    "options": [
+      "Header and Body",
+      "Head and Script",
+      "Head and Body",
+      "HTML and Body"
+    ],
+    "answer": "C",
+    "explanation": "The two main sections of an HTML document are the <head> and the <body>. The <head> section contains metadata and information that isn't visible to users, such as the title, character encoding, and linked stylesheets or scripts. The <body> section contains all the visible content that users interact with, including text, images, videos, and interactive elements.",
+    "quiz_id": 37
+  },
+  {
+    "question": "What is the purpose of the <header> tag in HTML5?",
+    "options": [
+      "It defines the header section of a webpage",
+      "It is used for creating headings",
+      "It adds a header image",
+      "It defines a group of navigational links"
+    ],
+    "answer": "A",
+    "explanation": "The <header> tag in HTML5 is used to define the header section of a webpage. It typically contains introductory or navigational elements and can include headings, logos, author information, or a search bar. The <header> tag helps provide a clear structure to the page.",
+    "quiz_id": 37
+  },
+  {
+    "question": "What is the correct tag for creating an ordered list in HTML?",
+    "options": [
+      "<ol>",
+      "<list>",
+      "<li>",
+      "<ul>"
+    ],
+    "answer": "A",
+    "explanation": "The correct tag for creating an ordered list in HTML is <ol>, which stands for 'ordered list'. Each item in the list is defined using the <li> tag, which stands for 'list item'. An example usage would be: <ol> <li>First item</li> <li>Second item</li> </ol>.",
+    "quiz_id": 37
+  },
+  {
+    "question": "What is the role of Cascading Style Sheets (CSS) in relation to HTML?",
+    "options": [
+      "It adds interactivity to HTML elements",
+      "It defines the structure of a webpage",
+      "It controls the presentation and layout of HTML elements",
+      "It improves search engine optimization (SEO)"
+    ],
+    "answer": "C",
+    "explanation": "Cascading Style Sheets (CSS) is used to control the presentation and layout of HTML elements. While HTML defines the structure and content of a webpage, CSS is responsible for styling, including colors, fonts, sizes, positioning, and responsiveness. Together, HTML and CSS are fundamental to web development.",
+    "quiz_id": 37
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 38
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 38
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 38
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 38
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 39
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 39
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 39
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 39
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 40
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 40
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 40
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 40
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 41
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 41
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 41
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 41
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 42
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 42
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 42
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 42
+  },
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "Hyper Text Markup Language",
+      "High Tech Markup Language",
+      "Hyperlink Text Markup Language",
+      "Hyper Text Media Language"
+    ],
+    "answer": "A",
+    "explanation": "HTML stands for Hyper Text Markup Language. It is a markup language that uses tags to define the structure and content of a webpage. The 'Hyper Text' part refers to the ability to create hyperlinks, which are foundational to the web.",
+    "quiz_id": 43
+  },
+  {
+    "question": "What are the two main sections of an HTML document?",
+    "options": [
+      "Header and Body",
+      "Head and Script",
+      "Head and Body",
+      "HTML and Body"
+    ],
+    "answer": "C",
+    "explanation": "The two main sections of an HTML document are the <head> and the <body>. The <head> section contains metadata and information that isn't visible to users, such as the title, character encoding, and linked stylesheets or scripts. The <body> section contains all the visible content that users interact with, including text, images, videos, and interactive elements.",
+    "quiz_id": 43
+  },
+  {
+    "question": "What is the purpose of the <header> tag in HTML5?",
+    "options": [
+      "It defines the header section of a webpage",
+      "It is used for creating headings",
+      "It adds a header image",
+      "It defines a group of navigational links"
+    ],
+    "answer": "A",
+    "explanation": "The <header> tag in HTML5 is used to define the header section of a webpage. It typically contains introductory or navigational elements and can include headings, logos, author information, or a search bar. The <header> tag helps provide a clear structure to the page.",
+    "quiz_id": 43
+  },
+  {
+    "question": "What is the correct tag for creating an ordered list in HTML?",
+    "options": [
+      "<ol>",
+      "<list>",
+      "<li>",
+      "<ul>"
+    ],
+    "answer": "A",
+    "explanation": "The correct tag for creating an ordered list in HTML is <ol>, which stands for 'ordered list'. Each item in the list is defined using the <li> tag, which stands for 'list item'. An example usage would be: <ol> <li>First item</li> <li>Second item</li> </ol>.",
+    "quiz_id": 43
+  },
+  {
+    "question": "What is the role of Cascading Style Sheets (CSS) in relation to HTML?",
+    "options": [
+      "It adds interactivity to HTML elements",
+      "It defines the structure of a webpage",
+      "It controls the presentation and layout of HTML elements",
+      "It improves search engine optimization (SEO)"
+    ],
+    "answer": "C",
+    "explanation": "Cascading Style Sheets (CSS) is used to control the presentation and layout of HTML elements. While HTML defines the structure and content of a webpage, CSS is responsible for styling, including colors, fonts, sizes, positioning, and responsiveness. Together, HTML and CSS are fundamental to web development.",
+    "quiz_id": 43
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 44
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 44
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 44
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 44
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 45
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 45
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 45
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 45
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 46
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 46
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 46
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 46
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 47
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 47
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 47
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 47
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 1
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 1
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 1
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 1
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 2
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 2
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 2
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 2
+  },
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "Hyper Text Markup Language",
+      "High Tech Markup Language",
+      "Hyperlink Text Markup Language",
+      "Hyper Text Media Language"
+    ],
+    "answer": "A",
+    "explanation": "HTML stands for Hyper Text Markup Language. It is a markup language that uses tags to define the structure and content of a webpage. The 'Hyper Text' part refers to the ability to create hyperlinks, which are foundational to the web.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What are the two main sections of an HTML document?",
+    "options": [
+      "Header and Body",
+      "Head and Script",
+      "Head and Body",
+      "HTML and Body"
+    ],
+    "answer": "C",
+    "explanation": "The two main sections of an HTML document are the <head> and the <body>. The <head> section contains metadata and information that isn't visible to users, such as the title, character encoding, and linked stylesheets or scripts. The <body> section contains all the visible content that users interact with, including text, images, videos, and interactive elements.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What is the purpose of the <header> tag in HTML5?",
+    "options": [
+      "It defines the header section of a webpage",
+      "It is used for creating headings",
+      "It adds a header image",
+      "It defines a group of navigational links"
+    ],
+    "answer": "A",
+    "explanation": "The <header> tag in HTML5 is used to define the header section of a webpage. It typically contains introductory or navigational elements and can include headings, logos, author information, or a search bar. The <header> tag helps provide a clear structure to the page.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What is the correct tag for creating an ordered list in HTML?",
+    "options": [
+      "<ol>",
+      "<list>",
+      "<li>",
+      "<ul>"
+    ],
+    "answer": "A",
+    "explanation": "The correct tag for creating an ordered list in HTML is <ol>, which stands for 'ordered list'. Each item in the list is defined using the <li> tag, which stands for 'list item'. An example usage would be: <ol> <li>First item</li> <li>Second item</li> </ol>.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What is the role of Cascading Style Sheets (CSS) in relation to HTML?",
+    "options": [
+      "It adds interactivity to HTML elements",
+      "It defines the structure of a webpage",
+      "It controls the presentation and layout of HTML elements",
+      "It improves search engine optimization (SEO)"
+    ],
+    "answer": "C",
+    "explanation": "Cascading Style Sheets (CSS) is used to control the presentation and layout of HTML elements. While HTML defines the structure and content of a webpage, CSS is responsible for styling, including colors, fonts, sizes, positioning, and responsiveness. Together, HTML and CSS are fundamental to web development.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What is the primary reason for Python's popularity?",
+    "options": [
+      "A. Its creator, Guido van Rossum",
+      "B. The year it was released, 1991",
+      "C. Simplicity and readability",
+      "D. The availability of Django, a popular framework"
+    ],
+    "answer": "C",
+    "explanation": "Python is popular because of its simplicity and readability. Its clean syntax and use of indentation make Python code easy to read and write, even for beginners. This simplicity also contributes to faster development times and easier maintenance, making Python a preferred choice for many developers.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What programming paradigms does Python support?",
+    "options": [
+      "A. Only procedural programming",
+      "B. Procedural and functional programming",
+      "C. Object-oriented and procedural programming",
+      "D. All of the above"
+    ],
+    "answer": "D",
+    "explanation": "Python is a versatile language that supports multiple programming paradigms. It allows for procedural programming, where code is structured as a sequence of steps, and also supports object-oriented programming, where the code is built around objects and their interactions. Additionally, Python enables functional programming, where functions are treated as values and can be used as arguments or returned from other functions.",
+    "quiz_id": 3
+  },
+  {
+    "question": "Which field is least likely to use Python?",
+    "options": [
+      "A. Web development",
+      "B. Data analysis",
+      "C. Artificial intelligence",
+      "D. Mechanical engineering"
+    ],
+    "answer": "D",
+    "explanation": "While Python is a versatile language used in various domains, mechanical engineering is the least likely field to utilize it. Python is commonly used in web development, data analysis, artificial intelligence, and scientific computing. Its standard library, along with popular frameworks, makes it well-suited for these tasks. However, for mechanical engineering, other languages like C++ or MATLAB might be preferred for more specialized simulations or hardware interactions.",
+    "quiz_id": 3
+  },
+  {
+    "question": "What are some popular Python frameworks for data manipulation?",
+    "options": [
+      "A. Django and Flask",
+      "B. NumPy and SciPy",
+      "C. Pandas and Matplotlib",
+      "D. TensorFlow and Keras"
+    ],
+    "answer": "C",
+    "explanation": "Pandas and NumPy are two of the most popular Python frameworks for data manipulation. Pandas provides data structures and functions needed for efficient data manipulation and analysis, while NumPy allows for numerical computations with support for large, multi-dimensional arrays and matrices. Together, they offer a powerful toolkit for handling and analyzing data, making them essential for data-intensive tasks in fields like finance, science, and machine learning.",
+    "quiz_id": 3
+  }
+]

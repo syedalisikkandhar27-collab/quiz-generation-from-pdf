@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Edit Question{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2>Edit Question</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Question</label>
+      <input type="text" name="question" class="form-control" value="{{ question.question }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Options (4 required)</label>
+      {% for opt in question.options %}
+        <input type="text" name="options" class="form-control mb-1" value="{{ opt }}" required>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+  <label class="form-label">Correct Answer (A/B/C/D)</label>
+  <select name="answer" class="form-select" required>
+    {% set selected = question.answer.upper() %}
+    <option value="">-- Select Correct Option --</option>
+    <option value="A" {% if selected == 'A' %}selected{% endif %}>A</option>
+    <option value="B" {% if selected == 'B' %}selected{% endif %}>B</option>
+    <option value="C" {% if selected == 'C' %}selected{% endif %}>C</option>
+    <option value="D" {% if selected == 'D' %}selected{% endif %}>D</option>
+  </select>
+</div>
+
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a href="{{ url_for('quiz_builder', quiz_id=quiz_id) }}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
+

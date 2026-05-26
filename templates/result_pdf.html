@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .section {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 15px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-left: 5px solid #007BFF;
+            background-color: #f9f9f9;
+        }
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+        .incorrect {
+            color: red;
+            font-weight: bold;
+        }
+        .timedout {
+            color: orange;
+            font-weight: bold;
+        }
+        .answer-block {
+            margin-top: 8px;
+            margin-left: 10px;
+        }
+        .option {
+            margin-left: 15px;
+        }
+        .meta {
+            font-size: 11px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ quiz.title }} - Quiz Result</h1>
+
+    <div class="section">
+        <p><strong>User:</strong> {{ user }}</p>
+        <p><strong>Score:</strong> {{ score }}%</p>
+        <p><strong>Time Taken:</strong> {{ time_taken }} seconds</p>
+        <p><strong>Completed At:</strong> {{ completed_at }}</p>
+    </div>
+
+    {% for result in results %}
+    <div class="question">
+        <p><strong>Q{{ loop.index }}:</strong> {{ result.question.question }}</p>
+
+        {% for key, val in result.question.options.items() %}
+            <div class="option">
+                <strong>{{ key }}.</strong> {{ val }}
+            </div>
+        {% endfor %}
+
+        <div class="answer-block">
+            {% if result.user_answer == 'Times Up' %}
+                <p class="timedout">Your Answer: Time's Up</p>
+            {% elif result.user_answer %}
+                {% if result.is_correct %}
+                    <p class="correct">Your Answer: {{ result.user_answer }}. {{ result.question.options[result.user_answer] }}</p>
+                {% else %}
+                    <p class="incorrect">Your Answer: {{ result.user_answer }}. {{ result.question.options[result.user_answer] }}</p>
+                {% endif %}
+            {% else %}
+                <p class="incorrect">Your Answer: Not Answered</p>
+            {% endif %}
+
+            <p class="correct">Correct Answer: {{ result.question.correct_answer }}. {{ result.question.options[result.question.correct_answer] }}</p>
+        </div>
+
+        <div class="meta">
+            <p><strong>Explanation:</strong><br>{{ result.ai_explanation }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</body>
+</html>

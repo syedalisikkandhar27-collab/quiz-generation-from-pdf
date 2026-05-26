@@ -1,0 +1,57 @@
+[
+    {
+        "question": "Which of the following is a linear data structure?",
+        "options": {
+            "A": "Tree",
+            "B": "Graph",
+            "C": "Array",
+            "D": "Hash Table"
+        },
+        "answer": "C",
+        "explanation": "Linear data structures store elements in a sequential manner, allowing efficient traversal and manipulation. Arrays are a classic example of a linear data structure because they store elements in contiguous memory locations and allow direct access through indexing. Trees and graphs are non-linear structures, and hash tables, while efficient for lookups, do not inherently store data sequentially."
+    },
+    {
+        "question": "Which data structure operates on the Last In, First Out (LIFO) principle?",
+        "options": {
+            "A": "Queue",
+            "B": "Stack",
+            "C": "Linked List",
+            "D": "Binary Search Tree"
+        },
+        "answer": "B",
+        "explanation": "Stacks operate on the Last In, First Out (LIFO) principle, meaning the last element added to the stack is the first one to be removed. This makes stacks ideal for managing function calls and undo operations. Queues, on the other hand, operate on the First In, First Out (FIFO) principle, while linked lists and binary search trees do not follow either principle."
+    },
+    {
+        "question": "Which data structure is best suited for representing hierarchical relationships?",
+        "options": {
+            "A": "Array",
+            "B": "Graph",
+            "C": "Tree",
+            "D": "Queue"
+        },
+        "answer": "C",
+        "explanation": "Trees, particularly binary search trees, are designed to represent hierarchical relationships efficiently. They organize data in a way that allows for quick searching and sorting. Arrays store data sequentially, graphs represent relationships between entities, and queues manage data in a FIFO manner, none of which are specifically designed for hierarchical relationships."
+    },
+    {
+        "question": "Which data structure is commonly used for implementing priority queues?",
+        "options": {
+            "A": "Hash Table",
+            "B": "Heap",
+            "C": "Linked List",
+            "D": "Stack"
+        },
+        "answer": "B",
+        "explanation": "Heaps are widely used for implementing priority queues because they allow efficient extraction of the smallest or largest element. A heap is a specialized tree-based structure that satisfies the heap property. Hash tables are used for quick lookups, linked lists for dynamic memory allocation, and stacks for LIFO operations, none of which are ideal for priority queues."
+    },
+    {
+        "question": "Which traversal method is typically used for navigating a graph level by level?",
+        "options": {
+            "A": "Depth-First Search (DFS)",
+            "B": "Breadth-First Search (BFS)",
+            "C": "Binary Search",
+            "D": "Linear Search"
+        },
+        "answer": "B",
+        "explanation": "Breadth-First Search (BFS) is a traversal method that explores all the neighbor nodes at the present depth before moving on to nodes at the next depth level. This makes it ideal for navigating graphs level by level. Depth-First Search (DFS) explores as far as possible along each branch before backtracking, while binary search and linear search are algorithms for finding elements in sorted and unsorted lists, respectively."
+    }
+]

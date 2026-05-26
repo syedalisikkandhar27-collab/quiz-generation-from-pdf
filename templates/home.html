@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}EduQuiz Pro - AI-Powered Learning{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+<div class="container">
+{% set is_admin = is_admin or false %}
+
+
+    <!-- Hero Section -->
+    <div class="row py-5" data-aos="fade-up">
+
+    <div class="col-lg-10 mx-auto">
+        <div class="hero-bg text-center">
+            <h1 class="display-4 fw-bold mb-4">
+                <i data-feather="zap" class="me-3"></i>
+                AI-Powered Quiz Platform
+            </h1>
+            <p class="lead mb-4">
+                Transform your PDFs into interactive quizzes with AI-generated questions and explanations. 
+                Learn smarter, not harder.
+            </p>
+            {% if not user %}
+  <div class="d-flex gap-3 justify-content-center">
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+        <i data-feather="user-plus" class="me-2"></i>Get Started
+    </a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-lg">
+        <i data-feather="log-in" class="me-2"></i>Sign In
+    </a>
+  </div>
+{% elif is_admin %}
+  <div class="text-center">
+    <a href="{{ url_for('admin_panel') }}" class="btn btn-warning btn-lg">
+        <i data-feather="shield" class="me-2"></i>Go to Admin Panel
+    </a>
+  </div>
+{% else %}
+  <div class="d-flex gap-3 justify-content-center">
+    <a href="{{ url_for('upload_pdf') }}" class="btn btn-primary btn-lg">
+        <i data-feather="upload" class="me-2"></i>Create New Quiz
+    </a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">
+        <i data-feather="layout" class="me-2"></i>Dashboard
+    </a>
+  </div>
+{% endif %}
+
+        </div>
+    </div>
+</div> <!-- closes row -->
+
+    <!-- Features -->
+    <div class="row py-5" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-12">
+            <h2 class="text-center mb-5">Why Choose EduQuiz Pro?</h2>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i data-feather="zap" class="mb-3" style="width: 48px; height: 48px; color: var(--bs-primary);"></i>
+                    <h5 class="card-title">AI-Generated Questions</h5>
+                    <p class="card-text">Upload PDFs and get intelligent questions automatically generated from your content.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i data-feather="clock" class="mb-3" style="width: 48px; height: 48px; color: var(--bs-success);"></i>
+                    <h5 class="card-title">Smart Caching</h5>
+                    <p class="card-text">Questions are cached for instant access. No need to regenerate for the same content.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i data-feather="bookmark" class="mb-3" style="width: 48px; height: 48px; color: var(--bs-info);"></i>
+                    <h5 class="card-title">Save & Resume</h5>
+                    <p class="card-text">Interrupted? No problem. Save your progress and resume quizzes anytime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   {% if user and not is_admin %}
+    <!-- User Stats -->
+    <div class="row py-4" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="col-12">
+            <h3 class="mb-4">Your Progress</h3>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-1">{{ stats.total_attempts }}</h4>
+                            <p class="mb-0">Quizzes Completed</p>
+                        </div>
+                        <i data-feather="check-circle" style="width: 32px; height: 32px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-1">{{ "%.1f"|format(stats.avg_score) }}%</h4>
+                            <p class="mb-0">Average Score</p>
+                        </div>
+                        <i data-feather="trending-up" style="width: 32px; height: 32px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="mb-1">{{ stats.total_quizzes }}</h4>
+                            <p class="mb-0">my Quizzes</p>
+                        </div>
+                        <i data-feather="book" style="width: 32px; height: 32px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recent Quizzes -->
+   {% if recent_quizzes and not is_admin %}
+    <div class="row py-4" data-aos="fade-up" data-aos-delay="300">
+
+        <div class="col-12">
+            <h3 class="mb-4">Recent Quizzes</h3>
+        </div>
+        {% for quiz in recent_quizzes %}
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ quiz.title }}</h5>
+                    <p class="card-text text-muted">
+                        <small>
+                            <i data-feather="calendar" class="me-1"></i>
+                            Created {{ quiz.created_at.strftime('%B %d, %Y') }}
+                        </small>
+                    </p>
+                    {% if user %}
+<a href="{{ url_for('quiz_page', quiz_id=quiz.quiz_id, source='available') }}" class="btn btn-primary btn-sm">
+                        <i data-feather="play" class="me-1"></i>Take Quiz
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Leaderboard -->
+{% if leaderboard and not is_admin %}
+    <div class="row py-4" data-aos="fade-up" data-aos-delay="400">
+
+        <div class="col-12">
+            <h3 class="mb-4">Top Performers</h3>
+        </div>
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Username</th>
+                                    <th>Quiz</th>
+                                    <th>Score</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {# Deduplicate leaderboard entries to show only best score per user per quiz #}
+{% set unique_entries = {} %}
+{% for entry in leaderboard %}
+    {% set key = entry.username ~ '|' ~ entry.quiz_title %}
+    {% if key not in unique_entries or entry.score > unique_entries[key].score %}
+        {% set _ = unique_entries.update({ key: entry }) %}
+    {% endif %}
+{% endfor %}
+{% set deduped_leaderboard = unique_entries.values() | sort(attribute='score', reverse=True) %}
+
+{% for entry in deduped_leaderboard[:5] %}
+
+                                <tr>
+                                    <td>
+                                        {% if loop.index == 1 %}
+                                            <i data-feather="award" class="text-warning"></i>
+                                        {% elif loop.index == 2 %}
+                                            <i data-feather="award" class="text-secondary"></i>
+                                        {% elif loop.index == 3 %}
+                                            <i data-feather="award" class="text-info"></i>
+                                        {% else %}
+                                            {{ loop.index }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ entry.username }}</td>
+                                    <td>{{ entry.quiz_title[:30] }}{% if entry.quiz_title|length > 30 %}...{% endif %}</td>
+                                    <td><span class="badge bg-success">{{ "%.1f"|format(entry.score) }}%</span></td>
+                                    <td>{{ entry.time_taken }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-primary">
+                            <i data-feather="eye" class="me-1"></i>View Full Leaderboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+<div class="text-center text-muted small mt-5 mb-3">
+  <p>Made with ❤️ using AI — EduQuiz Pro © 2025</p>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Re-initialize feather icons after content loads
+    feather.replace();
+</script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+{% endblock %}
